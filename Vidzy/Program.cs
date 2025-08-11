@@ -3,15 +3,14 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Remoting.Contexts;
 
 namespace Vidzy
 {
     class Program
     {
-        static void Main(string[] args)
+        static void LINQExercises(VidzyContext context)
         {
-            var context = new VidzyContext();
-
             // 1. Action movies sorted by name
             IQueryable<Video> videosByName = context.Videos.OrderBy(v => v.Name);
 
@@ -97,10 +96,17 @@ namespace Vidzy
                 .OrderByDescending(gv => gv.numberVideos); // order by number of videos descending
 
             Console.WriteLine("\n\tList of genres and number of videos they include, sorted by the number of videos:");
-            foreach(var genreVideo in genresVideos)
+            foreach (var genreVideo in genresVideos)
             {
                 Console.WriteLine($"Genre: {genreVideo.GenreName} - Quantity: {genreVideo.numberVideos}");
-            }   
+            }
+        }
+        static void Main(string[] args)
+        {
+            var context = new VidzyContext();
+
+            //LINQExercises(context);
+
         }
     }
 }
